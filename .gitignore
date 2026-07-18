@@ -5,6 +5,9 @@ venv/
 .pytest_cache/
 outputs/*
 !outputs/.gitkeep
+outputs/
 data/processed/*
 !data/processed/.gitkeep
-
+data/processed/
+data/raw/*
+!data/raw/demo_absa.csv
