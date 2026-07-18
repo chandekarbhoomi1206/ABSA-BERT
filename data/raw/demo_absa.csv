@@ -1,0 +1,32 @@
+text,aspect,sentiment
+The food was delicious but the service was slow,food,positive
+The food was delicious but the service was slow,service,negative
+The laptop screen is bright and clear,screen,positive
+The battery life is extremely short,battery life,negative
+The keyboard is comfortable for long typing sessions,keyboard,positive
+The restaurant ambience was pleasant,ambience,positive
+The waiter was polite and helpful,waiter,positive
+The price is reasonable for this quality,price,positive
+The pasta was cold when it arrived,pasta,negative
+The location is close to the city centre,location,neutral
+The touchpad works as expected,touchpad,neutral
+The processor is fast but the fan is noisy,processor,positive
+The processor is fast but the fan is noisy,fan,negative
+The menu has an average selection,menu,neutral
+The display is good although the speakers are weak,display,positive
+The display is good although the speakers are weak,speakers,negative
+The delivery arrived on the promised date,delivery,neutral
+The soup tasted fresh and flavourful,soup,positive
+The build quality feels cheap,build quality,negative
+The staff did not seem interested in helping,staff,negative
+The portion size was neither large nor small,portion size,neutral
+The wifi connection is stable,wifi,positive
+The charger stopped working after a week,charger,negative
+The table was clean,table,positive
+The operating system is installed,operating system,neutral
+The coffee was bitter and unpleasant,coffee,negative
+The desserts are absolutely wonderful,desserts,positive
+The waiting time was about twenty minutes,waiting time,neutral
+The webcam produces blurry pictures,webcam,negative
+The restaurant decor looks beautiful,decor,positive
+
