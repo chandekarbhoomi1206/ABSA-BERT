@@ -1,7 +1,7 @@
 import pandas as pd
 
 from src.dataset import ABSADataset, Vocabulary
-from src.models import AspectAttentionBiLSTM, LSTMClassifier
+from src.models import AspectAttentionBiLSTM, BiLSTMClassifier, LSTMClassifier
 from src.preprocessing import clean_text, stratified_split
 
 
@@ -14,7 +14,7 @@ def test_models_shapes():
     frame = pd.DataFrame({"text": ["food is good"], "aspect": ["food"], "sentiment": ["positive"]})
     batch = ABSADataset(frame, vocab)[0]
     args = [batch[key].unsqueeze(0) for key in ("text", "length", "aspect", "aspect_length")]
-    for model in (LSTMClassifier(len(vocab)), AspectAttentionBiLSTM(len(vocab))):
+    for model in (LSTMClassifier(len(vocab)), BiLSTMClassifier(len(vocab)), AspectAttentionBiLSTM(len(vocab))):
         logits, _ = model(*args)
         assert logits.shape == (1, 3)
 

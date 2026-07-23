@@ -20,13 +20,24 @@ flowchart LR
 
 ## Dataset identification and preparation
 
-This project now uses the [Kaggle SemEval-2014 Task 4 mirror](https://www.kaggle.com/datasets/charitarth/semeval-2014-task-4-aspectbasedsentimentanalysis). The downloaded Laptop and Restaurant training XML files are combined and converted with:
+This project is designed to train on the labelled SemEval-2014 Task 4 Laptop and Restaurant training XML files. Download them from a SemEval-2014 mirror such as the [Kaggle dataset](https://www.kaggle.com/datasets/charitarth/semeval-2014-task-4-aspectbasedsentimentanalysis), then place `Laptop_Train_v2.xml` and `Restaurants_Train_v2.xml` anywhere inside `data/raw/`. The preparation script searches subfolders too, so the downloaded folder structure can be kept intact. Convert them with:
 
 ```powershell
 python scripts/prepare_data.py --kaggle-dir data/raw
 ```
 
 This creates `data/processed/semeval2014_absa.csv` and reproducible 70/15/15 splits. The Kaggle Phase A/B test files do not contain polarity labels, so the labelled training files are stratified for model evaluation. CSV files must have columns `text`, `aspect`, and `sentiment` (negative/neutral/positive).
+
+If you use the Kaggle command-line client, download and unpack the mirror directly into the expected folder:
+
+```powershell
+python -m pip install kaggle
+# Configure your Kaggle API token once, then run from the project folder:
+kaggle datasets download -d charitarth/semeval-2014-task-4-aspectbasedsentimentanalysis -p data/raw --unzip
+python scripts/prepare_data.py --kaggle-dir data/raw
+```
+
+The Kaggle CLI needs a Kaggle account and API credentials configured first. On Windows, download `kaggle.json` from Kaggle **Settings → API → Create New Token**, then put it in `C:\Users\<your-windows-user>\.kaggle\kaggle.json`. The preparation script searches all subfolders beneath `data/raw/` for the two labelled training files.
 
 ## Implementation
 
@@ -36,7 +47,7 @@ This creates `data/processed/semeval2014_absa.csv` and reproducible 70/15/15 spl
 
 ## Setup and execution
 
-Python 3.10+ is recommended.
+Python 3.10+ is supported. For Python 3.13, PyTorch 2.6+ is required (the included requirements file handles this).
 
 ```powershell
 python -m venv .venv
@@ -45,7 +56,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The website opens in your browser. Enter a review sentence and the aspect you want to analyze, then click **Analyze sentiment**.
+The website opens in your browser. Its **Prepare & Train** tab shows whether the SemEval XML files, processed data, and trained model have been found. After training, use the **Predict** tab to analyse a review sentence and aspect.
 
 Command-line training and analysis:
 

@@ -19,11 +19,21 @@ def main():
     if args.kaggle_dir:
         import pandas as pd
         root = Path(args.kaggle_dir)
+        if not root.exists():
+            parser.error(f"dataset folder does not exist: {root}")
         frames = []
         for domain, filename in (("laptop", "Laptop_Train_v2.xml"),
                                  ("restaurant", "Restaurants_Train_v2.xml")):
+            matches = list(root.rglob(filename))
+            if not matches:
+                parser.error(
+                    f"Could not find {filename} inside {root}. Download the labelled SemEval-2014 "
+                    "Laptop and Restaurant training XML files and keep their original filenames."
+                )
             temporary = output / f"{domain}.csv"
-            frame = convert_semeval_xml(root / filename, temporary)
+            frame = convert_semeval_xml(matches[0], temporary)
+            if frame.empty:
+                parser.error(f"No labelled aspect terms were read from {matches[0]}")
             frame["domain"] = domain
             frames.append(frame)
         pd.concat(frames, ignore_index=True).to_csv(csv_path, index=False)

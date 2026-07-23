@@ -58,3 +58,24 @@ class ABSADataset(Dataset):
             "label": torch.tensor(LABEL_MAP[row.sentiment], dtype=torch.long),
         }
 
+
+class BertABSADataset(Dataset):
+    """SemEval rows encoded as ``review [SEP] aspect`` for BERT."""
+    def __init__(self, dataframe, tokenizer, max_length: int = 128):
+        self.df = dataframe.reset_index(drop=True)
+        self.tokenizer = tokenizer
+        self.max_length = max_length
+
+    def __len__(self):
+        return len(self.df)
+
+    def __getitem__(self, index):
+        row = self.df.iloc[index]
+        encoded = self.tokenizer(
+            row.text, row.aspect, truncation=True, padding="max_length",
+            max_length=self.max_length, return_tensors="pt",
+        )
+        item = {key: value.squeeze(0) for key, value in encoded.items()}
+        item["label"] = torch.tensor(LABEL_MAP[row.sentiment], dtype=torch.long)
+        return item
+
